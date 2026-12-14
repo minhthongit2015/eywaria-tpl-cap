@@ -1,0 +1,33 @@
+{
+  "name": "@eywaria-tpl-cap/app",
+  "version": "1.0.0",
+  "description": "The product surface - routes, pages, and the application frame - delivery-independent and consumed by every delivery package",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria-tpl-cap/client": "workspace:*",
+    "@eywaria-tpl-cap/core": "workspace:*",
+    "@eywaria-tpl-cap/eywarian": "workspace:*",
+    "@eywaria-libs/capacitor-platform": "workspace:*",
+    "@eywaria-libs/icons": "workspace:*",
+    "@eywaria-libs/ui-integrations": "workspace:*",
+    "@eywaria-libs/ui-library": "workspace:*",
+    "@eywaria-libs/ui-prebuilt": "workspace:*",
+    "@eywaria/eywaria-client-solidjs": "workspace:*",
+    "@solidjs/router": "1.0.0",
+    "solid-js": "1.9.15"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "typescript": "6.0.3"
+  }
+}

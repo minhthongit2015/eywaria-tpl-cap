@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      `viewport-fit=cover` lets the layout reach under the notch and the home
+      indicator, which is what makes the app look native rather than letterboxed;
+      the safe-area insets below are what keep content out from under them.
+
+      `user-scalable=no` is deliberate here and would be wrong on a web page: in
+      a webview, pinch-zoom has no browser chrome to zoom back out from, and a
+      double-tap that accidentally zooms leaves the reader stuck.
+    -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Eywaria Mobile</title>
+    <style>
+      /*
+        The three rules a webview needs and a browser does not.
+
+        They stay in the document rather than in a stylesheet because they must
+        apply on the very first paint: a flash of a scrollable, text-selectable,
+        tap-highlighted body is the clearest possible signal that an app is a
+        web page in a shell.
+      */
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        /* Stops the whole document rubber-banding under the fixed chrome.
+           Scrolling belongs to the content region, which the app frame owns. */
+        overscroll-behavior: none;
+      }
+
+      body {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+      }
+
+      #app {
+        /* Exactly one viewport, clipped. The application frame inside is a
+           fixed shell whose content region is the only scroller; letting this
+           element grow instead put a second scrollbar behind that shell, so a
+           screen with barely a screenful of content still scrolled and the
+           whole frame moved with it. */
+        height: 100%;
+        overflow: hidden;
+        /* Declared here so the values exist before any component mounts, and
+           consumed by the frame — which applies them itself, as padding on the
+           shell. Applying them here as well made the shell one viewport *plus*
+           the notch, which is the scroll this rule now prevents. `env()`
+           returns 0 in a browser, so the same build is correct on the web. */
+        --safe-area-top: env(safe-area-inset-top, 0px);
+        --safe-area-right: env(safe-area-inset-right, 0px);
+        --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+        --safe-area-left: env(safe-area-inset-left, 0px);
+        box-sizing: border-box;
+      }
+
+      /* Text input is the one place selection must keep working. */
+      input,
+      textarea,
+      [contenteditable='true'] {
+        -webkit-user-select: text;
+        user-select: text;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

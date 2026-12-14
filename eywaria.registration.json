@@ -1,0 +1,59 @@
+{
+  "$schema": "../../eywaria/packages/system/cli/registry-cli/schema/eywaria.registration.schema.json",
+  "schemaVersion": 1,
+  "eywarians": [
+    {
+      "eywarianId": "eywaria-tpl-cap",
+      "displayName": "Capacitor app",
+      "kind": "app",
+      "definitions": ["packages/eywarian/src"],
+      "users": "owner-reach",
+      "origins": [
+        "http://localhost:4290",
+        "http://127.0.0.1:4290",
+        "http://localhost:4291",
+        "http://127.0.0.1:4291",
+        "https://localhost",
+        "capacitor://localhost"
+      ]
+    }
+  ],
+  "apps": [
+    {
+      "id": "eywaria-tpl-cap-web",
+      "name": "Capacitor app web",
+      "kind": "web-app",
+      "path": "packages/web",
+      "eywarian": "eywaria-tpl-cap",
+      "channels": ["web-cdn"],
+      "build": {
+        "command": "pnpm build",
+        "output": "dist"
+      }
+    },
+    {
+      "id": "eywaria-tpl-cap-android",
+      "name": "Capacitor app for Android",
+      "kind": "android-app",
+      "path": "packages/mobile",
+      "eywarian": "eywaria-tpl-cap",
+      "channels": ["play-store"],
+      "build": {
+        "command": "pnpm build",
+        "output": "dist"
+      }
+    },
+    {
+      "id": "eywaria-tpl-cap-ios",
+      "name": "Capacitor app for iOS",
+      "kind": "ios-app",
+      "path": "packages/mobile",
+      "eywarian": "eywaria-tpl-cap",
+      "channels": ["app-store"],
+      "build": {
+        "command": "pnpm build",
+        "output": "dist"
+      }
+    }
+  ]
+}

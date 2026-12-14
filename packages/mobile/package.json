@@ -1,0 +1,48 @@
+{
+  "name": "@eywaria-tpl-cap/mobile",
+  "version": "1.0.0",
+  "description": "Capacitor delivery - the native projects, the webview build, and the Capacitor host adapter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "eywarian-vite-dev",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "cap:add:android": "cap add android",
+    "cap:add:ios": "cap add ios",
+    "cap:sync": "pnpm build && cap sync",
+    "cap:open:android": "cap open android",
+    "cap:open:ios": "cap open ios",
+    "cap:run:android": "cap run android",
+    "cap:run:ios": "cap run ios",
+    "cap:doctor": "cap doctor",
+    "mobile:live:android": "eywarian-live-android",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria-tpl-cap/app": "workspace:*",
+    "@eywaria-tpl-cap/core": "workspace:*",
+    "@capacitor/android": "8.5.1",
+    "@capacitor/app": "8.1.1",
+    "@capacitor/core": "8.5.1",
+    "@capacitor/haptics": "8.0.2",
+    "@capacitor/ios": "8.5.1",
+    "@capacitor/keyboard": "8.0.5",
+    "@capacitor/preferences": "8.0.1",
+    "@capacitor/splash-screen": "8.0.2",
+    "@capacitor/status-bar": "8.0.3",
+    "@eywaria-libs/capacitor-platform": "workspace:*",
+    "solid-js": "1.9.15"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.5.1",
+    "@eywaria-libs/eywarian-vite": "workspace:*",
+    "@eywaria-libs/icons": "workspace:*",
+    "@eywaria-libs/ui-library": "workspace:*",
+    "@eywaria-libs/ui-prebuilt": "workspace:*",
+    "@types/node": "22.15.21",
+    "typescript": "6.0.3",
+    "vite": "8.0.14",
+    "vite-plugin-solid": "2.11.0"
+  }
+}

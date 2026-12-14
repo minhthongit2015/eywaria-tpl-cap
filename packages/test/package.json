@@ -1,0 +1,26 @@
+{
+  "name": "@eywaria-tpl-cap/test",
+  "version": "1.0.0",
+  "description": "The only package that owns test files — core capabilities, and the eywarian contract",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria-tpl-cap/client": "workspace:*",
+    "@eywaria-tpl-cap/core": "workspace:*",
+    "@eywaria-tpl-cap/eywarian": "workspace:*",
+    "@eywaria-libs/ui-integrations": "workspace:*",
+    "@eywaria/eywaria-client-solidjs": "workspace:*",
+    "@eywaria/eywarian-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "typescript": "6.0.3",
+    "vitest": "4.1.7"
+  }
+}

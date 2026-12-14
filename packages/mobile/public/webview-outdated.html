@@ -1,0 +1,198 @@
+<!doctype html>
+<!--
+  The page Capacitor loads instead of the app (`server.errorPath` in capacitor.config.ts).
+
+  Who reads it: someone who just tapped the app's icon and got this instead of the app. On Android
+  that is almost always a WebView older than `android.minWebViewVersion`; without this page
+  Capacitor loads the app anyway and the person gets a blank screen. Capacitor also loads this page
+  when the app's own page fails to load (Android: a main-frame load or HTTP error; iOS: a failed
+  navigation), so the page has two states and says only what is true in each:
+
+  - `state-outdated`, the default: the WebView is too old, and the one action that fixes it.
+  - `state-load`: the app did not load, and "try again". Chosen by the script below only when the
+    engine is known to be new enough or the device is not Android - so with the script failing or
+    unread, the reader still gets the state that is right on the device this page exists for.
+
+  Written for the oldest engine Capacitor admits (Chromium 55): no module, no ES2015+ syntax in the
+  script, no CSS feature newer than flexbox except where an older engine skipping it is harmless
+  (`prefers-color-scheme` arrived in Chromium 76, so an older engine shows the light palette;
+  `env()` sits in a second declaration an old engine drops). The colours are ui-library's default
+  light and dark palette values (`libraries/ui-library/src/system/palette.ts`) written out, because
+  no stylesheet of the app can be relied on here. Rename the eyebrow and the title with the app.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Eywaria Mobile</title>
+    <script>
+      // ES5 only. 93 is `android.minWebViewVersion` in capacitor.config.ts: change both together.
+      (function () {
+        var ua = navigator.userAgent;
+        var chrome = /Chrome\/(\d+)/.exec(ua);
+        var android = /Android/.test(ua);
+        if (!android || (chrome && parseInt(chrome[1], 10) >= 93)) {
+          document.documentElement.className += ' load-failed';
+        }
+      })();
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #ffffff;
+        color: rgba(0, 0, 0, 0.87);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        display: -webkit-box;
+        display: flex;
+        -webkit-box-orient: vertical;
+        flex-direction: column;
+        -webkit-box-pack: center;
+        justify-content: center;
+        box-sizing: border-box;
+        padding: 32px 24px;
+        padding: calc(32px + env(safe-area-inset-top, 0px))
+          calc(24px + env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px))
+          calc(24px + env(safe-area-inset-left, 0px));
+      }
+
+      main {
+        width: 100%;
+        max-width: 28rem;
+        margin: 0 auto;
+      }
+
+      .eyebrow {
+        margin: 0 0 16px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(0, 0, 0, 0.6);
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      p {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      .support {
+        margin-top: 16px;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: rgba(0, 0, 0, 0.6);
+      }
+
+      .support a {
+        color: #1565c0;
+      }
+
+      /* The primary action: ui-library's contained button in the primary colour. */
+      .action {
+        display: block;
+        margin-top: 24px;
+        padding: 14px 16px;
+        min-height: 48px;
+        box-sizing: border-box;
+        border-radius: 4px;
+        background: #1565c0;
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.25;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .action:focus {
+        outline: 2px solid #1565c0;
+        outline-offset: 2px;
+      }
+
+      .state-load {
+        display: none;
+      }
+
+      .load-failed .state-outdated {
+        display: none;
+      }
+
+      .load-failed .state-load {
+        display: block;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background: #121212;
+          color: #ffffff;
+        }
+
+        .eyebrow,
+        .support {
+          color: rgba(255, 255, 255, 0.7);
+        }
+
+        .support a {
+          color: #90caf9;
+        }
+
+        .action {
+          background: #90caf9;
+          color: rgba(0, 0, 0, 0.87);
+        }
+
+        .action:focus {
+          outline-color: #90caf9;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Eywaria Mobile</p>
+
+      <section class="state-outdated">
+        <h1>Your Android System WebView is out of date.</h1>
+        <p>
+          This app draws its screens with Android System WebView, and the version on this phone is
+          too old to run it. Updating it on Google Play fixes this.
+        </p>
+        <a
+          class="action"
+          href="https://play.google.com/store/apps/details?id=com.google.android.webview"
+          >Update on Google Play</a
+        >
+        <p class="support">
+          Once it has updated, close the app fully and open it again.<br />
+          On Android 7, 8 or 9,
+          <a href="https://play.google.com/store/apps/details?id=com.android.chrome"
+            >update Chrome</a
+          >
+          instead.
+        </p>
+      </section>
+
+      <section class="state-load">
+        <h1>The app didn't load.</h1>
+        <p>Its screens could not be opened this time.</p>
+        <a class="action" href="./index.html">Try again</a>
+        <p class="support">If it keeps happening, close the app fully and open it again.</p>
+      </section>
+    </main>
+  </body>
+</html>
