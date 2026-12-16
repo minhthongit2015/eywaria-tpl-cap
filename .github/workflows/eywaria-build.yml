@@ -19,6 +19,10 @@ on:
         description: "The version the files carry, like 1.4.0"
         required: true
         type: string
+      release_id:
+        description: "The release the files are built for, written into the release marker a site publishes"
+        required: false
+        type: string
       sha:
         description: "The commit to build"
         required: true
@@ -60,6 +64,7 @@ jobs:
       platforms: ${{ steps.read.outputs.platforms }}
       steam: ${{ steps.read.outputs.steam }}
       android_signing: ${{ steps.read.outputs.android_signing }}
+      apps_script_push: ${{ steps.read.outputs.apps_script_push }}
     steps:
       - id: read
         name: Read what was asked for
@@ -92,6 +97,7 @@ jobs:
             AVAILABLE="$found"
           fi
           steam=false
+          apps_script_push=true
           wanted=
           IFS=', ' read -ra asked <<< "$ASKED"
           for each in "${asked[@]}"; do
@@ -118,6 +124,7 @@ jobs:
             echo "platforms=$platforms"
             echo "steam=$steam"
             echo "android_signing=$HAS_ANDROID_SIGNING"
+            echo "apps_script_push=$apps_script_push"
           } >> "$GITHUB_OUTPUT"
 
   android:
